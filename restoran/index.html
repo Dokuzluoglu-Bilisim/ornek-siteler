@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Örnek Sofra | Örnek tasarım</title><link rel="stylesheet" href="../ortak/kit.css?v=1"><style>
+:root{--f:Fig;--ink:#2a0f0c;--a:#a51c1c;--nt:#2a0f0c;--r:30px}h1,h2,.lo,.mn h3{font-family:Fra,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.he{position:relative;min-height:min(92vh,860px);color:#fff;background:#3a0f0c url(../ortak/m-sofra.webp) 50% 40%/cover;display:flex;flex-direction:column;justify-content:space-between}.he:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(32,6,4,.93),rgba(32,6,4,.42) 52%,rgba(32,6,4,.62))}.he>*{position:relative;width:100%;margin-top:0;margin-bottom:0}
+nav{display:flex;align-items:center;gap:28px;min-height:88px}.lo{font-size:29px;margin-right:auto}nav a:not(.bt){text-decoration:none;font-weight:600}.he .al{padding-bottom:64px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}.he h1{font-size:clamp(46px,7.4vw,108px);max-width:8.5em}.he p{font-size:20px;max-width:22em}
+.mn{padding:96px 28px;columns:2;column-gap:84px}.mn>div{break-inside:avoid;margin-bottom:46px}.mn h3{font-size:36px;color:#a51c1c;margin-bottom:12px}.mn li{list-style:none;display:grid;grid-template-columns:1fr auto;padding:14px 0;border-bottom:1px dashed #cfa99e;font-size:19px;font-weight:650}.mn ul{padding:0}.mn small{grid-column:1;font-weight:450;font-size:16px;color:#6d4a43}.mn .yk{color:#94786f}.mn .yk span{font-size:15px;background:#f2e3de;border-radius:20px;padding:4px 12px;color:#6d4a43}
+.rz{background:#a51c1c;color:#fff;padding:84px 0;--fo:#fff}.rz h2{font-size:clamp(38px,5vw,66px);margin-bottom:34px}.rz form{display:grid;grid-template-columns:1.2fr 1fr .8fr 1.2fr auto;gap:14px;align-items:end}.rz .fl input,.rz .fl select{border:0;border-radius:12px;min-height:56px}.rz .bt{background:#ffc24b;color:#2a0f0c;min-height:56px;font-weight:700}.rz .ok{grid-column:1/-1;border-radius:12px}
+.al2{padding:52px 28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){nav a:not(.bt){display:none}nav{min-height:70px}.he{min-height:620px}.he .al{padding-bottom:40px;gap:20px}.mn{columns:1;padding:60px 18px 20px}.rz{padding:56px 0}.rz form{grid-template-columns:1fr 1fr}.rz form>:nth-child(n+3){grid-column:1/-1}}
+</style></head><body>
+<div class="nt">Bu işletme uydurmadır, fotoğraflar temsilidir. Dokuzluoğlu Bilişim örnek çalışmasıdır.<a href="../#ornekler">Diğer meslekler</a></div>
+<header class="he"><nav class="w"><span class="lo">Örnek Sofra</span><a href="#menu">Menü</a><a href="#yer">Yer ayırtın</a><a class="bt" href="#yer">Yer ayırtın</a></nav><div class="w al"><h1>Sahanlar ocakta, çay demde</h1><p>Serpme kahvaltı, tencere yemekleri ve fırın tatlıları. Her gün 08.00 ile 22.00 arası.</p></div></header>
+<section class="w mn" id="menu"></section>
+<section class="rz" id="yer"><div class="w"><h2>Masanızı ayıralım</h2><form></form></div></section>
+<footer class="w al2"><b>Örnek Sofra</b><span>Örnek Mahallesi, Örnek Sokak No 1, İstanbul</span></footer>
+<a class="bt kp" href="kokpit/">Kokpiti görün</a>
+<script src="../ortak/kit.js?v=1"></script><script src="veri.js?v=1"></script><script>
+
+const menu=()=>$('.mn').replaceChildren(...[...new Set(S.m.map(x=>x.g))].map(g=>h('div',null,h('h3',null,g),h('ul',null,S.m.filter(x=>x.g===g).map(x=>h(x.v?'li':'li.yk',null,x.ad,h('span',null,x.v?tl(x.tl):'Bugün bitti'),h('small',null,x.ac)))))));menu();D.dinle(menu);
+const f=$('.rz form'),se=(n,a)=>h('select',{name:n},a.map(([v,t])=>h('option',{value:v},t)));f.append(h('label.fl',null,'Gün',se('d',[0,1,2,3,4,5,6].map(n=>gunE(BG,n)).map(d=>[d,ft(d,{day:'numeric',month:'long',weekday:'long'})]))),h('label.fl',null,'Saat',se('s',['09.00','10.00','11.00','12.00','13.00','14.00','18.00','19.00','20.00'].map(x=>[x,x]))),h('label.fl',null,'Kişi',se('k',[2,3,4,5,6,8,10].map(x=>[x,x]))),h('label.fl',null,'Adınız',h('input',{name:'ad',required:true,autocomplete:'name'})),h('button.bt',null,'Yer ayırtın'));f.d.selectedIndex=1;
+f.onsubmit=e=>{e.preventDefault();const q={id:D.id(),d:f.d.value,s:f.s.value,k:+f.k.value,ad:f.ad.value.trim()};S.q.push(q);D.yaz();f.replaceChildren(h('p.ok',{role:'status'},ft(q.d)+', saat '+q.s+', '+q.k+' kişilik talebiniz iletildi. ',h('a',{href:'kokpit/'},'Restoranın ekranında görün')))};
+
+</script></body></html>
