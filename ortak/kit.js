@@ -7,8 +7,11 @@ function depo(slug,ver,tohum){const K='ornek-'+slug;let S;try{S=JSON.parse(local
 return{S,id:()=>++S.n,yaz(){try{localStorage.setItem(K,JSON.stringify(S))}catch{}},dinle(f){addEventListener('storage',e=>{if(e.key===K&&e.newValue){Object.assign(S,JSON.parse(e.newValue));f()}})}}}
 function kutu(bas,...ic){const d=h('dialog',{'aria-label':bas},h('h2',null,bas),...ic);document.body.append(d);d.onclose=()=>d.remove();d.onclick=e=>{if(e.target===d)d.close()};d.showModal();return d}
 // sekmeler: [[ad, çizen fonksiyon, sayı fonksiyonu]]
-function kokpit(D,sek){let a=0;const nav=h('div.w',{role:'tablist'}),m=$('main .w');
+function kokpit(D,sek){let a=0;const nav=h('div.w',{role:'tablist'}),m=$('main .w:last-child');
 const ciz=()=>{D.yaz();nav.replaceChildren(...sek.map(([ad,,say],i)=>{const n=say&&say();return h('button',{role:'tab','aria-selected':String(i===a),onclick:()=>{a=i;ciz()}},ad,n?h('i',null,n):null)}));const x=m.querySelector('.sc')?.scrollLeft||0;m.replaceChildren(...[sek[a][1]()].flat(3).filter(Boolean));const s=m.querySelector('.sc');if(s)s.scrollLeft=x};
 $('.kt').append(nav);D.dinle(ciz);ciz();return ciz}
 const kare=(...x)=>h('div.st',null,x.map(([a,b])=>h('div',null,a,h('strong',null,b)))),
 satir=(b,k,...s)=>h('div.rw',null,h('p',null,h('b',null,b),h('small',null,k)),...s),pano=(...x)=>h('div.pn',null,x.flat(9).length?x:h('p.nn',null,'Burada bekleyen bir şey yok.'));
+// ay takvimi: ay (0 bu ay), secili gün, gün durumu fonksiyonu -> null kapalı | {s:sınıf,t:yazı}
+const ayTakvim=(ay,sec,dur,sc,git)=>{const b=new Date(BG+'T12:00');b.setDate(1);b.setMonth(b.getMonth()+ay);const y=iso(b).slice(0,7),n=new Date(b.getFullYear(),b.getMonth()+1,0).getDate(),bos=(b.getDay()+6)%7;
+return h('div.ayt',null,h('div.ayb',null,h('button',{type:'button','aria-label':'Önceki ay',disabled:ay<=0,onclick:()=>git(ay-1)},'‹'),h('strong',null,b.toLocaleDateString('tr-TR',{month:'long',year:'numeric'})),h('button',{type:'button','aria-label':'Sonraki ay',disabled:ay>=1,onclick:()=>git(ay+1)},'›')),h('div.ayg',null,['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(x=>h('span',null,x)),[...Array(bos)].map(()=>h('i')),[...Array(n)].map((_,i)=>{const d=y+'-'+String(i+1).padStart(2,'0'),u=dur(d);return h('button'+(u?'.'+u.s:''),{type:'button',disabled:!u||u.k,'aria-pressed':String(d===sec),'aria-label':ft(d)+(u?', '+u.t:', kapalı'),onclick:()=>sc(d)},String(i+1))})))};

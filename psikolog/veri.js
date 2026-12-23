@@ -1,5 +1,6 @@
-const PZT=(()=>{const g=(new Date(BG+'T12:00').getDay()+6)%7;return gunE(BG,g===6?1:-g)})(),SAAT=[9,10,11,12,13,14,15,16,17,18],UC=2400,
-D=depo('psikolog',1,()=>{const A=['Defne K.','Mert A.','Selin T.','Ozan B.','İpek S.','Can D.','Ece ve Onur Y.','Nehir P.'];let i=1;
-const P=[[0,10,0,0],[0,11,1,1],[0,14,2,0],[0,16,6,0],[1,9,3,1],[1,13,4,0],[1,15,5,0],[2,10,7,0],[2,11,2,1],[2,14,0,0],[2,17,1,1],[3,9,5,0],[3,12,6,0],[3,15,3,1],[4,10,4,0],[4,11,7,0],[4,14,1,1],[5,10,2,0],[5,11,6,0],[7,10,0,0],[7,14,2,0],[8,9,3,1],[8,15,5,0],[9,11,1,1],[9,14,4,0],[10,12,6,0],[11,10,7,0]];
-return{b:P.map(([g,s,k,o])=>({id:i++,d:gunE(PZT,g),s,ad:A[k],o,tl:k===6?3200:UC,od:gunE(PZT,g)<BG||(g+k)%3===0?1:0})),q:[{id:i++,ad:'Zeynep Ö.',d:gunE(PZT,8),s:12,o:0,k:'İlk görüşme'}],n:200}}),S=D.S,
-dolu=(d,s)=>S.b.some(x=>x.d===d&&x.s===s),sa=s=>String(s).padStart(2,'0')+'.00';
+const SAAT=[10,11,12,13,14,17,18,19],UC=4000,AL=['Bireysel terapi','Çift ve aile terapisi','Ergen görüşmesi'],PZT=(()=>{const g=(new Date(BG+'T12:00').getDay()+6)%7;return gunE(BG,g===6?1:-g)})(),
+D=depo('psikolog',3,()=>{const A=[['Defne K.',0,'Salı 11.00'],['Mert A.',0,''],['Selin T.',0,'Çarşamba 14.00'],['Ozan B.',0,''],['İpek S.',2,''],['Can D.',0,'Cuma 18.00'],['Ece ve Onur Y.',1,''],['Nehir P.',0,'']];let i=1;
+const P=[[0,10,0,0],[0,11,1,1],[0,14,2,0],[0,17,6,0],[1,11,3,1],[1,13,4,0],[1,18,5,0],[2,10,7,0],[2,11,2,1],[2,14,0,0],[2,17,1,1],[2,19,5,0],[3,10,5,0],[3,12,6,0],[3,17,3,1],[4,10,4,0],[4,11,7,0],[4,14,1,1],[4,18,5,1],[5,10,2,0],[5,11,6,0],[7,10,0,0],[7,14,2,0],[8,11,3,1],[8,17,5,0],[9,11,1,1],[9,14,4,0],[10,12,6,0],[11,10,7,0]],Y=['Kart','Havale','Nakit'];
+return{b:P.map(([g,s,k,o])=>({id:i++,d:gunE(PZT,g),s,ad:A[k][0],al:A[k][1],o,tl:UC,od:gunE(PZT,g)<BG||(g+k)%3===0?1:0,y:Y[(g+k)%3]})),k:A.map(([ad,al,du],j)=>({ad,al,du,no:j===2?'Uyku düzeni konuşuldu, günlük tutmaya başladı.':'',dr:j===7?'Ara verdi':'Aktif'})),
+y:[{id:i++,ad:'Zeynep Ö.',t:'05.. ... .. 21',n:'Hafta içi akşam saatleri uygun.',du:0},{id:i++,ad:'Barış K.',t:'05.. ... .. 08',n:'Eşiyle birlikte gelmek istiyor.',du:1}],l:[{id:i++,ad:'Yağmur E.',d:gunE(PZT,4),s:18}],q:[{id:i++,ad:'Deniz L.',d:gunE(PZT,8),s:12,o:1,al:0,n:'Havale yaptı'}],n:300}}),S=D.S,
+dolu=(d,s)=>S.b.some(x=>x.d===d&&x.s===s),sa=s=>String(s).padStart(2,'0')+'.00',acik=d=>new Date(d+'T12:00').getDay()&&d>BG&&d<=gunE(BG,30);
