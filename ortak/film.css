@@ -1,0 +1,57 @@
+/* Sinema düzeni: açılış filmi (.fh), kaydırdıkça oynayan sahne (.tur), koyu zemin değişkenleri */
+:root{color-scheme:dark}
+html{background:var(--bg)}
+.fh{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:640px;overflow:hidden;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+.fh>nav{margin:0 auto}
+.fh>.ff{position:absolute;inset:0;z-index:-1}
+.ff video,.ff img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--ox,70%) 50%}
+.ff:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 24%),linear-gradient(90deg,color-mix(in srgb,var(--bg) 72%,transparent),transparent 56%)}
+.fh .fy1{margin:auto;width:100%;padding-block:24px 7vh}
+.fh h1{max-width:9.5em;text-wrap:balance}
+.fh h1+p{max-width:30em;text-wrap:pretty}
+.tur{position:relative;height:calc(var(--boy,4)*100vh)}
+.tur .sah{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.tur canvas{position:absolute;inset:0;width:100%;height:100%}
+.tur .no{position:absolute;top:50%;width:min(27vw,410px);opacity:0;visibility:hidden;transform:translateY(calc(-50% + 28px));transition:opacity .55s,transform .9s cubic-bezier(.2,.7,.2,1),visibility 0s .55s}
+.tur .no.on{opacity:1;visibility:visible;transform:translateY(-50%);transition-delay:0s}
+.tur .no{left:max(20px,calc(5vw + max(0px,(100vw - 1680px)/2)))}
+.tur .no h2{text-wrap:balance}
+.tur .no p{margin-top:16px}
+@media(prefers-reduced-motion:no-preference){
+.fh .gel>*{animation:gel 1.3s cubic-bezier(.2,.7,.2,1) both}.fh .gel>:nth-child(2){animation-delay:.16s}.fh .gel>:nth-child(3){animation-delay:.3s}.fh .gel>:nth-child(4){animation-delay:.42s}
+@keyframes gel{from{opacity:0;transform:translateY(26px)}}}
+@media(max-width:900px){
+.fh{min-height:600px}
+.fh .fy1{margin:auto auto 0;padding-block:0 34px}
+.ff video,.ff img{height:72%;object-position:var(--oxm,var(--ox,70%)) 50%}
+.ff:after{background:linear-gradient(0deg,var(--bg) 30%,transparent 62%)}
+.tur .no,.tur .no.sag{left:20px;right:20px;width:auto;top:auto;bottom:max(6vh,34px);transform:translateY(26px)}
+.tur .no.on{transform:none}
+.tur .no p{margin-top:10px}
+.tur:not(.tam) canvas{height:70%}
+.tur.tam .sah:after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(0deg,var(--bg) 22%,transparent)}
+.tur.tam .no{z-index:2}
+}
+@media(prefers-reduced-motion:reduce){.tur .no{transition:none}}
+/* Örnek meslek siteleri: kit.css üzerine koyu görünüm */
+.fk{background:var(--bg);color:var(--ink);font-size:18px;line-height:1.65;overflow-x:clip;--fo:var(--key)}
+.fk p{text-wrap:pretty}.fk .w{max-width:1680px;padding-inline:max(5vw,20px)}
+.fk .nt{background:var(--bg);color:var(--soft);font:400 15px/1.4 var(--f),Arial,sans-serif;border-bottom:1px solid var(--ln);min-height:44px}
+.fk .fh{height:calc(100vh - 44px);height:calc(100svh - 44px)}
+.fk .fh nav{display:flex;align-items:center;gap:36px;min-height:100px;width:100%}.fk nav .lo{margin-right:auto}.fk nav a:not(.bt){text-decoration:none;font-size:17px}.fk nav a:not(.bt):hover{color:var(--key)}.fk nav .bt{min-height:46px;padding:0 22px}
+.fk .bt{min-height:56px;padding:0 30px;font-weight:600;transition:background .25s,color .25s,box-shadow .25s;color:var(--at)}.fk .bt:hover{filter:none;background:var(--ink);color:var(--bg)}.fk .bt.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--so)}.fk .bt.o:hover{box-shadow:inset 0 0 0 1px var(--ink);background:none;color:var(--ink)}.fk .bt:disabled{background:var(--ln);color:var(--soft);opacity:1}
+.fk .dz{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.fk .fh .gel p{font-size:clamp(18px,1.45vw,22px);color:var(--soft);margin-top:26px}
+.fk section{padding:clamp(90px,11vw,170px) 0}.fk h2{text-wrap:balance}
+.fk .tur .no p{color:var(--np,var(--soft));font-size:clamp(17px,1.35vw,20px)}
+.fk .fl{font-size:16px;font-weight:450;color:var(--soft);gap:2px}.fk .fl :is(input,select,textarea){background:none;border:0;border-bottom:1px solid var(--so);border-radius:0;padding:0;color:var(--ink);font-size:20px;min-height:54px}.fk .fl :is(input,select):focus{outline:0;border-bottom:2px solid var(--key)}.fk .fl ::placeholder{color:var(--soft);opacity:.75}.fk option{background:var(--b2);color:var(--ink)}
+.fk .ok{background:none;border-top:1px solid var(--key);border-radius:0;padding:26px 0;color:var(--ink);font-size:20px;font-weight:400}.fk .ok a{color:var(--key);font-weight:500}
+.fk .kp{position:static;display:flex;width:fit-content;margin:0 auto 60px;background:none!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--so);border-radius:40px;min-height:52px;padding:0 28px}
+.fk dialog{background:var(--b2);color:var(--ink);border-radius:4px;box-shadow:0 0 0 1px var(--ln)}.fk dialog::backdrop{background:rgba(0,0,0,.72)}
+.fk footer{border-top:1px solid var(--ln);background:none;color:var(--soft);padding:54px 0 40px;font-size:17px}
+.fk .kat{position:absolute;inset:0}.fk .kat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s;transform:scale(calc(1.02 + var(--p,0)*.12))}.fk .kat img.on{opacity:1}.fk .kat:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 84%,transparent),color-mix(in srgb,var(--bg) 22%,transparent) 62%),linear-gradient(0deg,var(--bg),transparent 26%,transparent 80%,var(--bg))}
+@media(max-width:900px){.fk{font-size:17px}.fk nav a:not(.bt){display:none}.fk .fh nav{min-height:78px;gap:14px}.fk nav .bt{padding:0 18px}.fk .fh .gel p{margin-top:16px}.fk .dz{margin-top:24px}.fk .fh .dz .bt{flex:1;padding:0 16px}.fk .nt{font-size:14px;gap:2px 18px;padding:7px 14px}.fk .fh{height:auto;min-height:calc(100svh - 72px)}.fk .kat:after{background:linear-gradient(0deg,var(--bg) 18%,transparent 64%,transparent 84%,var(--bg))}}
+@media(max-width:760px){.fk .kp{width:auto;margin:0 20px 30px}.fk footer{padding:44px 0 34px}}
+@media(prefers-reduced-motion:reduce){.fk .kat img{transform:none}}
+summary{list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+details:not(.kt)>summary{padding-right:44px!important}details:not(.kt)>summary:after{content:"";position:absolute;right:6px;top:50%;width:15px;height:15px;margin-top:-8px;background:linear-gradient(var(--key),var(--key)) 50%/100% 1.5px no-repeat,linear-gradient(var(--key),var(--key)) 50%/1.5px 100% no-repeat;transition:transform .3s}details[open]>summary:after{transform:rotate(45deg)}
