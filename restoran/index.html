@@ -22,7 +22,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
 <section class="ye" id="yer"><div class="w"><div class="ku"><h2>Teras ve salon her gün açık</h2><p><b>Saatler</b>Kahvaltı 09.00 ile 12.00 arası<br>Öğle ve akşam 12.00 ile 24.00 arası</p><p><b>Adres</b>Örnek Sahil Yolu No 1, Bodrum<br>Vale ve otopark vardır</p></div></div></section>
 <footer><div class="w"><span class="lo">Örnek Balık</span><span>8 kişiden kalabalık gruplar ve özel davetler için bize yazın.</span></div></footer>
 <a class="bt kp" href="kokpit/">Kokpiti görün</a>
-<script src="../ortak/film.js?v=2"></script><script src="../ortak/kit.js?v=2"></script><script src="veri.js?v=3"></script><script>
+<script src="../ortak/film.js?v=3"></script><script src="../ortak/kit.js?v=2"></script><script src="veri.js?v=3"></script><script>
 
 const FT={'Tavada lagos':['m-rs-levrek.webp','Mavi tabakta tavada balık ve közlenmiş limon'],'Domates ve taze peynir':['m-rs-domates.webp','Domates ve taze peynir tabağı'],'Izgara ahtapot':['m-rs-ahtapot.webp','Izgara ahtapot tabağı'],'Ahududulu tart':['m-rs-tart.webp','Ahududulu tart']},ft2=x=>x.v?tl(x.tl):'Bugün bitti';
 const menu=()=>{$('.tg4').replaceChildren(...['Tavada lagos','Domates ve taze peynir','Ahududulu tart','Izgara ahtapot'].map(a=>S.m.find(m=>m.ad===a)).filter(Boolean).map(x=>h('figure',null,h('img',{src:'../ortak/'+FT[x.ad][0],alt:FT[x.ad][1],loading:'lazy'}),h('figcaption',null,h('b',null,x.ad),h('span',null,ft2(x))))));

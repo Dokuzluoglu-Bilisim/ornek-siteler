@@ -21,7 +21,7 @@ footer.w{max-width:none!important;display:flex;justify-content:space-between;gap
 <section class="rd" id="randevu"><div class="w"><h2>Servis randevusu</h2><form></form></div></section>
 <footer class="w al"><b>Örnek Oto Servis</b><span>Pazar hariç 08.30 ile 18.30 arası</span><span>Örnek Sanayi Sitesi, 1. Blok No 1, İstanbul</span></footer>
 <a class="bt kp" href="kokpit/">Kokpiti görün</a>
-<script src="../ortak/film.js?v=2"></script><script src="../ortak/kit.js?v=2"></script><script src="veri.js?v=3"></script><script>
+<script src="../ortak/film.js?v=3"></script><script src="../ortak/kit.js?v=2"></script><script src="veri.js?v=3"></script><script>
 
 const f=$('.dr form'),cv=$('.cv'),so=()=>{const j=S.j.find(x=>duz(x.pl)===duz(f.pl.value));cv.replaceChildren(j?h('div.so',null,h('b',null,j.ar+', '+j.is),h('div',null,j.not),h('div.yo',null,DU.map((t,i)=>h('span'+(i===j.du||(i<j.du&&i!==2)?'.e':''),null,t)))):h('div.so',null,'Bu plakayla serviste bir araç görünmüyor.'))};f.onsubmit=e=>{e.preventDefault();so()};so();D.dinle(so);
 let sn=1;const r=$('.rd form'),se=(n,a)=>h('select',{name:n},a.map(([v,t])=>h('option',{value:v},t))),fi=()=>{$('.sn').replaceChildren(...SN.map((x,i)=>h('button',{type:'button','aria-pressed':String(i===sn),onclick:()=>{sn=i;fi()}},x[0])));$('.sa').replaceChildren(...PK.map(([a,t,c,s],i)=>h('div',null,h('h3',null,a),h('p',null,c),h('span',null,s),h('b',null,tl(pf(t,sn))),h('a.bt.o',{href:'#randevu','aria-label':a+' için randevu',onclick:()=>{if(r.is)r.is.value=IS[[0,1,2,4][i]]}},'Seçin'))))};

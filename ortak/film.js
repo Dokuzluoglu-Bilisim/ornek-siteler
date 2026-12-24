@@ -2,7 +2,7 @@
 {
 const az=matchMedia('(prefers-reduced-motion:reduce)').matches,tel=matchMedia('(max-width:500px) and (orientation:portrait)').matches;
 // Telefon karelerinin 1280x720 içindeki yeri: soldan başlangıç, genişlik
-const KIRP={'s-ekran':[435,845],'s-su':[345,590],'s-fren':[412,710],'s-sac':[390,500],'s-kapi':[390,500]};
+const KIRP={'s-ekran2':[435,845],'s-su':[345,590],'s-fren':[412,710],'s-sac':[390,500],'s-kapi':[390,500]};
 // Filmler ekrana yaklaşınca yüklenir, yalnızca görünürken oynar
 if(!az){
  const yol=v=>tel?v.dataset.film.replace('.mp4','-m.mp4'):v.dataset.film,V=document.querySelectorAll('video[data-film]');
@@ -16,13 +16,13 @@ const coz=async u=>{const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob
  const m=new Image();m.src=URL.createObjectURL(b);await m.decode();return m};
 document.querySelectorAll('.tur').forEach(T=>{
  const n=+T.dataset.n||0,g=+T.dataset.g||0,sn=+T.dataset.son||1,fx=+(T.dataset.x||.5),sah=T.querySelector('.sah'),c=sah.querySelector('canvas'),x=c&&c.getContext('2d'),kt=[...T.querySelectorAll('.kat img')],no=[...T.querySelectorAll('.no')],im=[];
- const ad=(T.dataset.kare||'').split('/').at(-2),[kx,kw]=tel&&KIRP[ad]||[0,1280],yol=T.dataset.kare+(tel&&KIRP[ad]?'m/':''),kapi=c&&kt.length;
+ const ad=(T.dataset.kare||'').split('/').at(-2),[kx,kw]=tel&&KIRP[ad]||(ad==='s-ekran2'?[360,920]:[0,1280]),yol=T.dataset.kare+(tel&&KIRP[ad]?'m/':''),kapi=c&&kt.length;
  let cur=-1,cizim='',acik=false,don=0,w=0,h=0,sh=1,ilk=false,sonT=0,sonK=0,adimNo=-1;
  const yukle=()=>{if(!c||ilk)return;ilk=true;const S=[];for(const a of[8,4,2,1])for(let i=0;i<n;i+=a)S.includes(i)||S.push(i);S.includes(n-1)||S.splice(1,0,n-1);
   // aynı anda dört kare iner, sahneler sırayla yüklenir
   sira=sira.then(()=>Promise.all([0,1,2,3].map(async()=>{while(S.length){const i=S.shift();try{im[i]=await coz(yol+String(i).padStart(2,'0')+'.webp');if(acik){cizim='';kos()}}catch(e){}}})))};
  const boy=()=>{sh=sah.clientHeight;if(!c)return;const d=Math.min(devicePixelRatio||1,1.5),W=Math.round(c.clientWidth*d),H=Math.round(c.clientHeight*d);if(W!==w||H!==h){w=c.width=W;h=c.height=H;cizim=''}};
- const yaz=(m,o)=>{let s=Math.max(w/1280,h/720);if(g&&w/s<1280*g)s=w/(1280*g);if(w/s>kw)s=w/kw;x.globalAlpha=o;x.drawImage(m,(w-1280*s)*fx+kx*s,(h-720*s)/2,kw*s,720*s)};
+ const yaz=(m,o)=>{let s=Math.max(w/1280,h/720);if(g&&w/s<1280*g)s=w/(1280*g);if(tel&&w/s>kw)s=w/kw;x.globalAlpha=o;x.drawImage(m,(w-1280*s)*fx+kx*s,(h-720*s)/2,kw*s,720*s)};
  const ciz=()=>{let i=Math.floor(cur),f=cur-i;
   if(!im[i]||(f&&!im[i+1])){let a=Math.round(cur),b=a;while(a>0&&!im[a])a--;while(b<n-1&&!im[b])b++;i=im[a]&&(!im[b]||cur-a<=b-cur)?a:b;f=0;if(!im[i])return}
   f=Math.round(f*16)/16;const k=i+'/'+f;if(k===cizim)return;cizim=k;
