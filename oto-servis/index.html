@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090a"><meta name="robots" content="noindex"><title>Örnek Oto Servis | Örnek tasarım</title><link rel="stylesheet" href="../ortak/kit.css?v=3"><link rel="stylesheet" href="../ortak/film.css?v=1"><style>
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090a"><meta name="robots" content="noindex"><title>Örnek Oto Servis | Örnek tasarım</title><link rel="stylesheet" href="../ortak/kit.css?v=3"><link rel="stylesheet" href="../ortak/film.css?v=2"><style>
 :root{--f:Hank;--bg:#08090a;--b2:#111315;--ink:#f1f2f2;--soft:#aab0b4;--so:#6d7579;--ln:#26292c;--key:#ff4a3d;--a:#d5200f;--at:#fff;--r:3px}
 h1,h2,h3{font-weight:650;letter-spacing:-.045em;line-height:.98}nav b{font-size:22px;font-weight:650;letter-spacing:-.025em;margin-right:auto}
 .fh{--ox:66%;--oxm:72%}.fh .ff:after{background:linear-gradient(180deg,rgba(8,9,10,.86),transparent 24%),linear-gradient(0deg,var(--bg),transparent 24%),linear-gradient(90deg,rgba(8,9,10,.72),transparent 56%)}.fh h1{font-size:clamp(48px,7.4vw,126px);line-height:.92;max-width:6.6em}
@@ -21,7 +21,7 @@ footer.w{max-width:none!important;display:flex;justify-content:space-between;gap
 <section class="rd" id="randevu"><div class="w"><h2>Servis randevusu</h2><form></form></div></section>
 <footer class="w al"><b>Örnek Oto Servis</b><span>Pazar hariç 08.30 ile 18.30 arası</span><span>Örnek Sanayi Sitesi, 1. Blok No 1, İstanbul</span></footer>
 <a class="bt kp" href="kokpit/">Kokpiti görün</a>
-<script src="../ortak/film.js?v=1"></script><script src="../ortak/kit.js?v=2"></script><script src="veri.js?v=3"></script><script>
+<script src="../ortak/film.js?v=2"></script><script src="../ortak/kit.js?v=2"></script><script src="veri.js?v=3"></script><script>
 
 const f=$('.dr form'),cv=$('.cv'),so=()=>{const j=S.j.find(x=>duz(x.pl)===duz(f.pl.value));cv.replaceChildren(j?h('div.so',null,h('b',null,j.ar+', '+j.is),h('div',null,j.not),h('div.yo',null,DU.map((t,i)=>h('span'+(i===j.du||(i<j.du&&i!==2)?'.e':''),null,t)))):h('div.so',null,'Bu plakayla serviste bir araç görünmüyor.'))};f.onsubmit=e=>{e.preventDefault();so()};so();D.dinle(so);
 let sn=1;const r=$('.rd form'),se=(n,a)=>h('select',{name:n},a.map(([v,t])=>h('option',{value:v},t))),fi=()=>{$('.sn').replaceChildren(...SN.map((x,i)=>h('button',{type:'button','aria-pressed':String(i===sn),onclick:()=>{sn=i;fi()}},x[0])));$('.sa').replaceChildren(...PK.map(([a,t,c,s],i)=>h('div',null,h('h3',null,a),h('p',null,c),h('span',null,s),h('b',null,tl(pf(t,sn))),h('a.bt.o',{href:'#randevu','aria-label':a+' için randevu',onclick:()=>{if(r.is)r.is.value=IS[[0,1,2,4][i]]}},'Seçin'))))};

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e0805"><meta name="robots" content="noindex"><title>Örnek Salon | Örnek tasarım</title><link rel="stylesheet" href="../ortak/kit.css?v=3"><link rel="stylesheet" href="../ortak/film.css?v=1"><style>
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e0805"><meta name="robots" content="noindex"><title>Örnek Salon | Örnek tasarım</title><link rel="stylesheet" href="../ortak/kit.css?v=3"><link rel="stylesheet" href="../ortak/film.css?v=2"><style>
 :root{--f:Fig;--bg:#0e0805;--b2:#1a110b;--ink:#f8ede1;--soft:#cdb8a5;--so:#8d7562;--np:#f8ede1;--ln:#38271b;--key:#e6a868;--a:#f8ede1;--at:#20130a;--r:40px}
 h1,h2,h3,.lo{font-family:Gilda,Georgia,serif;font-weight:400;letter-spacing:-.028em;line-height:1.02}nav .lo{font-size:28px}
 .fh{--ox:60%}.fh h1{font-size:clamp(46px,7.2vw,122px);line-height:.98;max-width:7.6em}.fh .ff:after{background:linear-gradient(0deg,var(--bg),transparent 30%),linear-gradient(90deg,rgba(14,8,5,.86),rgba(14,8,5,.25) 62%,transparent)}
@@ -23,7 +23,7 @@ dialog{width:min(600px,calc(100vw - 20px))!important;padding:40px!important}dial
 <section class="ek" id="ekip"><div class="w"><h2>Ustanızı seçin</h2><ul></ul></div></section>
 <footer><div class="w"><span class="lo">Örnek Salon</span><span>Örnek Cadde No 1, İstanbul</span><span>Pazartesi hariç her gün<br>09.30 ile 19.00 arası</span></div></footer>
 <a class="bt kp" href="kokpit/">Kokpiti görün</a>
-<script src="../ortak/film.js?v=1"></script><script src="../ortak/kit.js?v=2"></script><script src="veri.js?v=3"></script><script>
+<script src="../ortak/film.js?v=2"></script><script src="../ortak/kit.js?v=2"></script><script src="veri.js?v=3"></script><script>
 
 let sec=new Set([0]),u=1,p=0,g=null,s=null,ad='';const dug=(t,on,f)=>h('button',{type:'button','aria-pressed':String(on),onclick:f},t),top1=()=>{const L=[...sec].map(i=>S.hz[i]);return{L,dk:L.reduce((t,x)=>t+x.dk,0),tl:L.reduce((t,x)=>t+fy(x,u),0)}},GN=()=>[1,2,3,4,5,6,7].map(n=>gunE(BG,n)).filter(d=>new Date(d+'T12:00').getDay()!==1),bs=(d,p,dk)=>{const o=[];for(let m=AC;m<KA;m+=30)if(bos(d,p,m,dk))o.push(m);return o};
 const ciz=()=>{$('.uz').replaceChildren(...UZ.map((x,i)=>dug(x[0],i===u,()=>{u=i;ciz()})));$('.gr').replaceChildren(...UF.map(([t,ix])=>h('div.gb',null,h('h3',null,t),ix.map(i=>{const x=S.hz[i];return h('label',null,h('input',{type:'checkbox',checked:sec.has(i),onchange:e=>{e.target.checked?sec.add(i):sec.delete(i);ciz()}}),x.ad,h('b',null,tl(fy(x,u))),h('small',null,x.dk+' dakika'))}))));const t=top1();$('.dv').replaceChildren(h('span',null,t.L.length?t.dk+' dakika, '+tl(t.tl):'Hizmet seçin'),h('button.bt',{type:'button',disabled:!t.L.length,onclick:()=>rez(p)},'Saat seçin'))};
