@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050d14"><meta name="robots" content="noindex"><title>Örnek Balık | Örnek tasarım</title><link rel="stylesheet" href="../ortak/kit.css?v=3"><link rel="stylesheet" href="../ortak/film.css?v=2"><style>
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050d14"><meta name="robots" content="noindex"><title>Örnek Balık | Örnek tasarım</title><link rel="stylesheet" href="../ortak/kit.css?v=3"><link rel="stylesheet" href="../ortak/film.css?v=3"><style>
 :root{--f:Fig;--bg:#050d14;--b2:#0b1822;--ink:#f3f1ea;--soft:#b3c2cb;--so:#6f8795;--np:#f3f1ea;--ln:#1d303d;--key:#f0ca6b;--a:#f0ca6b;--at:#14100a;--r:4px}
 h1,h2,h3,.lo{font-family:Glo,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1}nav .lo{font-size:27px}.li{background:var(--key)!important;color:var(--at)!important}.fk .li:hover{background:var(--ink)!important}
 .fh{--ox:62%;--oxm:40%}.fh h1{font-size:clamp(46px,7.4vw,126px);line-height:.94;max-width:7.2em}.fh .fy1{padding-bottom:20vh}.fh .ff:after{background:linear-gradient(0deg,var(--bg) 2%,transparent 40%),linear-gradient(90deg,rgba(5,13,20,.9),rgba(5,13,20,.3) 55%,transparent 76%),linear-gradient(180deg,rgba(5,13,20,.7),transparent 24%)}
@@ -22,7 +22,7 @@ footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px
 <section class="ye" id="yer"><div class="w"><div class="ku"><h2>Teras ve salon her gün açık</h2><p><b>Saatler</b>Kahvaltı 09.00 ile 12.00 arası<br>Öğle ve akşam 12.00 ile 24.00 arası</p><p><b>Adres</b>Örnek Sahil Yolu No 1, Bodrum<br>Vale ve otopark vardır</p></div></div></section>
 <footer><div class="w"><span class="lo">Örnek Balık</span><span>8 kişiden kalabalık gruplar ve özel davetler için bize yazın.</span></div></footer>
 <a class="bt kp" href="kokpit/">Kokpiti görün</a>
-<script src="../ortak/film.js?v=3"></script><script src="../ortak/kit.js?v=2"></script><script src="veri.js?v=3"></script><script>
+<script src="../ortak/film.js?v=4"></script><script src="../ortak/kit.js?v=2"></script><script src="veri.js?v=3"></script><script>
 
 const FT={'Tavada lagos':['m-rs-levrek.webp','Mavi tabakta tavada balık ve közlenmiş limon'],'Domates ve taze peynir':['m-rs-domates.webp','Domates ve taze peynir tabağı'],'Izgara ahtapot':['m-rs-ahtapot.webp','Izgara ahtapot tabağı'],'Ahududulu tart':['m-rs-tart.webp','Ahududulu tart']},ft2=x=>x.v?tl(x.tl):'Bugün bitti';
 const menu=()=>{$('.tg4').replaceChildren(...['Tavada lagos','Domates ve taze peynir','Ahududulu tart','Izgara ahtapot'].map(a=>S.m.find(m=>m.ad===a)).filter(Boolean).map(x=>h('figure',null,h('img',{src:'../ortak/'+FT[x.ad][0],alt:FT[x.ad][1],loading:'lazy'}),h('figcaption',null,h('b',null,x.ad),h('span',null,ft2(x))))));
